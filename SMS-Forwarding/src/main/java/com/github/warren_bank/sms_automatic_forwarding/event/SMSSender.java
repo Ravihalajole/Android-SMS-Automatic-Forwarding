@@ -39,10 +39,9 @@ public final class SMSSender {
     }
 
     String template = PreferencesMgr.get_custom_template(context);
-    String nameStr = ((sender_contact_name != null) && !sender_contact_name.isEmpty()) ? sender_contact_name : sender_phone_number;
+    String senderStr = ((sender_contact_name != null) && !sender_contact_name.isEmpty()) ? sender_contact_name : sender_phone_number;
 
-    String message = template.replace("%SENDER%", sender_phone_number)
-                             .replace("%NAME%", nameStr)
+    String message = template.replace("%SENDER%", senderStr)
                              .replace("%BODY%", body);
 
     ArrayList<String> parts = sms.divideMessage(message);
