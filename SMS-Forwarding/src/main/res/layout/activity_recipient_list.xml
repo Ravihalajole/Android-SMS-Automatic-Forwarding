@@ -96,17 +96,33 @@
       android:paddingStart="4dp"
       android:layout_marginBottom="12dp" />
 
-    <ListView
-      android:id="@+id/listview"
+    <FrameLayout
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:divider="@null"
-      android:dividerHeight="12dp"
-      android:paddingTop="8dp"
-      android:paddingBottom="80dp"
-      android:clipToPadding="false"
-      android:scrollbars="none"
-      android:background="@android:color/transparent" />
+      android:layout_height="match_parent">
+      
+      <ListView
+        android:id="@+id/listview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="@null"
+        android:dividerHeight="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:background="@android:color/transparent" />
+
+      <TextView
+        android:id="@+id/empty_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="No forwarding rules yet."
+        android:textColor="@color/oneui_text_secondary"
+        android:textSize="16sp"
+        android:paddingBottom="80dp"
+        android:visibility="gone" />
+    </FrameLayout>
   </LinearLayout>
 
   <!-- Fixed Bottom Interaction Button Structure -->

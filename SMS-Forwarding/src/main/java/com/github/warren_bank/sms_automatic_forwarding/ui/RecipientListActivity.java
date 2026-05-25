@@ -40,6 +40,9 @@ public class RecipientListActivity extends Activity {
     btnSettings = (ImageButton) findViewById(R.id.btn_action_settings);
     btnAddRule  = (Button) findViewById(R.id.btn_action_add);
 
+    View emptyView = findViewById(R.id.empty_view);
+    listView.setEmptyView(emptyView);
+
     listItems   = Preferences.getRecipientListItems(RecipientListActivity.this);
     listAdapter = new ArrayAdapter<RecipientListItem>(RecipientListActivity.this, R.layout.item_recipient, listItems) {
       @Override
