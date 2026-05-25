@@ -172,6 +172,15 @@ public class RecipientListActivity extends Activity {
     final Button buttonSave   = (Button) dialog.findViewById(R.id.button_save);
 
     inputRecipient.setText(listItem.recipient);
+
+    if (com.github.warren_bank.sms_automatic_forwarding.utils.PreferencesMgr.is_contact_name_enabled(RecipientListActivity.this)) {
+        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(android.R.drawable.ic_contact_picture, 0, 0, 0);
+        inputRecipient.setCompoundDrawablePadding(24);
+    } else {
+        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        inputRecipient.setCompoundDrawablePadding(0);
+    }
+
     inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
     inputBody.setText(listItem.bodyMatch == null ? "" : listItem.bodyMatch);
     inputRegex.setChecked(listItem.isRegex);
