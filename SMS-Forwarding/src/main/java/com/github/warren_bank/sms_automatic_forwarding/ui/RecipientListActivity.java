@@ -174,8 +174,8 @@ public class RecipientListActivity extends Activity {
     inputRecipient.setText(listItem.recipient);
 
     if (com.github.warren_bank.sms_automatic_forwarding.utils.PreferencesMgr.is_contact_name_enabled(RecipientListActivity.this)) {
-        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(android.R.drawable.ic_contact_picture, 0, 0, 0);
-        inputRecipient.setCompoundDrawablePadding(24);
+        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_oneui_contact, 0, 0, 0);
+        inputRecipient.setCompoundDrawablePadding(32);
     } else {
         inputRecipient.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
         inputRecipient.setCompoundDrawablePadding(0);
