@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <style name="app_theme" parent="@android:style/Theme.DeviceDefault.Light">
+  <style name="app_theme" parent="@android:style/Theme.DeviceDefault">
     <item name="android:windowNoTitle">false</item>
     <item name="android:windowActionBar">true</item>
     <item name="android:windowBackground">@color/oneui_background</item>

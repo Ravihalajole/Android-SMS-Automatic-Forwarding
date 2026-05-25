@@ -65,7 +65,7 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:dividerHeight="1dp"
-      android:divider="@color/listview_divider"
+      android:divider="@color/oneui_divider"
       android:scrollbars="none"
       android:background="@android:color/transparent" />
   </FrameLayout>
