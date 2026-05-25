@@ -13,7 +13,7 @@
     android:key="@string/pref_enable_contact_name_key"
     android:title="@string/pref_enable_contact_name_title"
     android:summary="@string/pref_enable_contact_name_summary"
-    android:defaultValue="true" />
+    android:defaultValue="false" />
 
   <ListPreference
     android:key="@string/pref_sim_key"

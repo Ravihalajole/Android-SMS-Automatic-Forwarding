@@ -26,7 +26,7 @@
   <string translatable="false" name="pref_enable_contact_name_key">pref_enable_contact_name</string>
   <string name="pref_enable_contact_name_title">Resolve Contact Name</string>
   <string name="pref_enable_contact_name_summary">Look up the sender\'s name in Contacts</string>
-  <string translatable="false" name="pref_enable_contact_name_default_value">true</string>
+  <string translatable="false" name="pref_enable_contact_name_default_value">false</string>
 
   <string translatable="false" name="pref_sim_key">pref_sim</string>
   <string name="pref_sim_title">Dual-SIM Routing</string>
