@@ -11,3 +11,15 @@
 - [x] Add empty/null validation for divided message parts and recipient numbers in SMSSender.
 - [x] Fix potential JsonSyntaxException crashes when reading corrupt preferences in RecipientListItem.
 - [x] Expand input sanitization regex to support email addresses and complex sender IDs without corruption.
+
+## Backlog: Rule Engine Enhancements
+- [ ] Implement Regex Pattern Matching for sender numbers and message body.
+- [ ] Add Body Text Filtering (whitelist/blacklist keywords).
+- [ ] Introduce Scheduled Forwarding constraints (Time-of-Day, Day-of-Week).
+- [ ] Enable Rule Prioritization via drag-and-drop reordering.
+
+## Backlog: Settings & Customization
+- [ ] Add Dual-SIM Routing toggle.
+- [ ] Implement Rate Limiting & Loop Protection.
+- [ ] Create Prefix/Suffix Customization with raw text input and variables.
+- [ ] Build Local Execution Logs with auto-prune setting.
