@@ -9,14 +9,13 @@ import com.github.warren_bank.sms_automatic_forwarding.security_model.RuntimePer
 import android.app.Activity;
 import android.app.Dialog;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.Switch;
 import android.widget.Toast;
@@ -25,13 +24,11 @@ import java.util.ArrayList;
 public class RecipientListActivity extends Activity {
   private Switch inputEnable;
   private ListView listView;
+  private ImageButton btnSettings;
+  private Button btnAddRule;
 
   private ArrayList<RecipientListItem>    listItems;
   private ArrayAdapter<RecipientListItem> listAdapter;
-
-  // ---------------------------------------------------------------------------------------------
-  // Lifecycle Events:
-  // ---------------------------------------------------------------------------------------------
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +37,8 @@ public class RecipientListActivity extends Activity {
 
     inputEnable = (Switch) findViewById(R.id.input_enable);
     listView    = (ListView) findViewById(R.id.listview);
+    btnSettings = (ImageButton) findViewById(R.id.btn_action_settings);
+    btnAddRule  = (Button) findViewById(R.id.btn_action_add);
 
     listItems   = Preferences.getRecipientListItems(RecipientListActivity.this);
     listAdapter = new ArrayAdapter<RecipientListItem>(RecipientListActivity.this, android.R.layout.simple_list_item_1, listItems);
@@ -49,7 +48,20 @@ public class RecipientListActivity extends Activity {
       @Override
       public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
         showEditDialog(position);
-        return;
+      }
+    });
+
+    btnSettings.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        startActivity(SettingsActivity.getStartIntent(RecipientListActivity.this));
+      }
+    });
+
+    btnAddRule.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        showEditDialog(-1);
       }
     });
 
@@ -77,45 +89,6 @@ public class RecipientListActivity extends Activity {
       }
     }
   }
-
-  @Override
-  public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-
-    RuntimePermissions.onRequestPermissionsResult(RecipientListActivity.this, requestCode, permissions, grantResults);
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // ActionBar:
-  // ---------------------------------------------------------------------------------------------
-
-  @Override
-  public boolean onCreateOptionsMenu(Menu menu) {
-    getActionBar().setDisplayShowHomeEnabled(false);
-    getMenuInflater().inflate(R.menu.activity_recipient_list, menu);
-    return true;
-  }
-
-  @Override
-  public boolean onOptionsItemSelected(MenuItem menuItem) {
-    switch(menuItem.getItemId()) {
-      case R.id.menu_add: {
-        showEditDialog(-1);
-        return true;
-      }
-      case R.id.menu_settings : {
-        startActivity(SettingsActivity.getStartIntent(RecipientListActivity.this));
-        return true;
-      }
-      default: {
-        return super.onOptionsItemSelected(menuItem);
-      }
-    }
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Add/Edit Dialog:
-  // ---------------------------------------------------------------------------------------------
 
   private void showEditDialog(final int position) {
     final boolean isAdd = (position < 0);
@@ -174,7 +147,6 @@ public class RecipientListActivity extends Activity {
         }
 
         if (same_recipient && same_sender) {
-          // no change
           dialog.dismiss();
           return;
         }
