@@ -173,6 +173,8 @@ public class RecipientListActivity extends Activity {
           }
           cursor.close();
         }
+      } catch (SecurityException se) {
+        Toast.makeText(this, "Missing Contacts permission", Toast.LENGTH_LONG).show();
       } catch (Exception e) {
         e.printStackTrace();
       }
