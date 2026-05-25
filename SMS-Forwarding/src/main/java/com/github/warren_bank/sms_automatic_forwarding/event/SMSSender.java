@@ -38,22 +38,17 @@ public final class SMSSender {
       }
     }
 
-    String sender = context.getString(R.string.sms_sender_heading);
-    if ((sender_contact_name != null) && !sender_contact_name.isEmpty()) {
-      sender += "\n  " + sender_contact_name;
-    }
-    sender += "\n  " + sender_phone_number;
+    String template = PreferencesMgr.get_custom_template(context);
+    String nameStr = ((sender_contact_name != null) && !sender_contact_name.isEmpty()) ? sender_contact_name : sender_phone_number;
 
-    String template = PreferencesMgr.get_template(context);
-    String message  = template.equals(context.getString(R.string.pref_template_value_prefix))
-      ? (sender + "\n\n" + body)
-      : (body   + "\n\n" + sender);
+    String message = template.replace("%SENDER%", sender_phone_number)
+                             .replace("%NAME%", nameStr)
+                             .replace("%BODY%", body);
 
     ArrayList<String> parts = sms.divideMessage(message);
 
     // cleanup
     body    = null;
-    sender  = null;
     message = null;
 
     if (parts == null || parts.isEmpty()) {

@@ -28,11 +28,11 @@ public class PreferencesMgr {
   // ---------------------------------------------------------------------------
   // public getters:
 
-  public static String get_template(Context context) {
+  public static String get_custom_template(Context context) {
     return getPrefString(
       context,
-      /* pref_key_id   */ R.string.pref_template_key,
-      /* default_value */ context.getString(R.string.pref_template_default_value)
+      /* pref_key_id   */ R.string.pref_custom_template_key,
+      /* default_value */ context.getString(R.string.pref_custom_template_default_value)
     );
   }
 

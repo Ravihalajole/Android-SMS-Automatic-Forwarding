@@ -21,5 +21,5 @@
 ## Backlog: Settings & Customization
 - [x] Add Dual-SIM Routing toggle.
 - [x] Implement Rate Limiting & Loop Protection.
-- [ ] Create Prefix/Suffix Customization with raw text input and variables.
+- [x] Create Prefix/Suffix Customization with raw text input and variables.
 - [ ] Build Local Execution Logs with auto-prune setting.

@@ -3,13 +3,11 @@
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto">
 
-  <ListPreference
-    android:key="@string/pref_template_key"
-    android:title="@string/pref_template_title"
-    android:summary="@string/pref_template_summary"
-    android:defaultValue="@string/pref_template_default_value"
-    android:entries="@array/pref_template_names"
-    android:entryValues="@array/pref_template_values" />
+  <EditTextPreference
+    android:key="@string/pref_custom_template_key"
+    android:title="@string/pref_custom_template_title"
+    android:summary="@string/pref_custom_template_summary"
+    android:defaultValue="@string/pref_custom_template_default_value" />
 
   <ListPreference
     android:key="@string/pref_sim_key"
