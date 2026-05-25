@@ -23,23 +23,6 @@ android {
     archivesBaseName += "-$versionName"
   }
 
-  flavorDimensions "languageResources", "contactName"
-
-  productFlavors {
-    withAllLanguageTranslations {
-      dimension "languageResources"
-    }
-    english {
-      dimension "languageResources"
-    }
-    withContactName {
-      dimension "contactName"
-    }
-    noContactName {
-      dimension "contactName"
-    }
-  }
-
   buildTypes {
     release {
       debuggable      false
