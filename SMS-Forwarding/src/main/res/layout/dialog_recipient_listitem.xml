@@ -56,7 +56,51 @@
       android:textColor="@color/oneui_text_primary"
       android:hint="*"
       android:textColorHint="@color/oneui_text_secondary"
-      android:layout_marginBottom="32dp" />
+      android:layout_marginBottom="24dp" />
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Message body must match:"
+      android:textColor="@color/oneui_text_primary"
+      android:textSize="15sp"
+      android:textStyle="bold"
+      android:layout_marginBottom="8dp" />
+
+    <EditText
+      android:id="@+id/input_body"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:inputType="textMultiLine"
+      android:scrollHorizontally="false"
+      android:textSize="16sp"
+      android:background="@drawable/oneui_edittext_bg"
+      android:padding="16dp"
+      android:textColor="@color/oneui_text_primary"
+      android:hint="Leave empty to match all"
+      android:textColorHint="@color/oneui_text_secondary"
+      android:layout_marginBottom="24dp" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:gravity="center_vertical"
+      android:layout_marginBottom="32dp">
+
+      <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Use Regular Expressions (Regex)"
+        android:textColor="@color/oneui_text_primary"
+        android:textSize="15sp" />
+
+      <Switch
+        android:id="@+id/input_regex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+    </LinearLayout>
 
     <LinearLayout
       android:orientation="horizontal"

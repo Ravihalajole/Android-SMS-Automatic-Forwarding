@@ -9,15 +9,21 @@ import java.util.HashSet;
 public final class RecipientListItem {
   public String recipient;
   public String sender;
+  public String bodyMatch;
+  public boolean isRegex;
 
   public RecipientListItem() {
     this.recipient = "";
     this.sender    = "";
+    this.bodyMatch = "";
+    this.isRegex   = false;
   }
 
   public RecipientListItem(String recipient, String sender) {
     this.recipient = recipient;
     this.sender    = sender;
+    this.bodyMatch = "";
+    this.isRegex   = false;
   }
 
   @Override
@@ -42,7 +48,7 @@ public final class RecipientListItem {
     return json;
   }
 
-  public static ArrayList<String> match(ArrayList<RecipientListItem> arrayList, String sender) {
+  public static ArrayList<String> match(ArrayList<RecipientListItem> arrayList, String sender, String body) {
     ArrayList<String> allRecipients = new ArrayList<String>();
     RecipientListItem item;
     RecipientListItemCriteria criteria;
@@ -50,9 +56,38 @@ public final class RecipientListItem {
     for (int i=0; i < arrayList.size(); i++) {
       try {
         item = arrayList.get(i);
-        criteria = new RecipientListItemCriteria(item);
 
-        criteria.match(sender, allRecipients);
+        if (item.isRegex) {
+          boolean senderMatches = true;
+          if (item.sender != null && !item.sender.isEmpty() && !item.sender.equals("*")) {
+            try { senderMatches = java.util.regex.Pattern.compile(item.sender).matcher(sender).find(); }
+            catch(Exception e) { senderMatches = false; }
+          }
+          boolean bodyMatches = true;
+          if (item.bodyMatch != null && !item.bodyMatch.isEmpty()) {
+            try { bodyMatches = java.util.regex.Pattern.compile(item.bodyMatch).matcher(body).find(); }
+            catch(Exception e) { bodyMatches = false; }
+          }
+          if (senderMatches && bodyMatches) {
+             if (item.recipient != null) {
+                 allRecipients.addAll(Arrays.asList(item.recipient.split("[,\\n]+")));
+             }
+          }
+        } else {
+          criteria = new RecipientListItemCriteria(item);
+          ArrayList<String> tempRecipients = new ArrayList<String>();
+          criteria.match(sender, tempRecipients);
+
+          if (!tempRecipients.isEmpty()) {
+            boolean bodyMatches = true;
+            if (item.bodyMatch != null && !item.bodyMatch.isEmpty()) {
+              bodyMatches = body.toLowerCase().contains(item.bodyMatch.toLowerCase());
+            }
+            if (bodyMatches) {
+              allRecipients.addAll(tempRecipients);
+            }
+          }
+        }
       }
       catch(Exception e) { continue; }
     }

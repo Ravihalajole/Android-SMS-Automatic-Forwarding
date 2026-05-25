@@ -55,7 +55,15 @@ public class RecipientListActivity extends Activity {
         android.widget.TextView txtSender = (android.widget.TextView) convertView.findViewById(R.id.text_sender);
         
         txtRecipient.setText("To: " + item.recipient);
-        txtSender.setText("Sender rule: " + (item.sender.isEmpty() ? "*" : item.sender));
+
+        String ruleText = "Sender: " + (item.sender == null || item.sender.isEmpty() ? "*" : item.sender);
+        if (item.bodyMatch != null && !item.bodyMatch.isEmpty()) {
+            ruleText += "\nBody: " + item.bodyMatch;
+        }
+        if (item.isRegex) {
+            ruleText += "\n(Regex Matching Enabled)";
+        }
+        txtSender.setText(ruleText);
         return convertView;
       }
     };
@@ -129,14 +137,16 @@ public class RecipientListActivity extends Activity {
 
     final EditText inputRecipient = (EditText) dialog.findViewById(R.id.input_recipient);
     final EditText inputSender    = (EditText) dialog.findViewById(R.id.input_sender);
+    final EditText inputBody      = (EditText) dialog.findViewById(R.id.input_body);
+    final Switch inputRegex       = (Switch) dialog.findViewById(R.id.input_regex);
 
     final Button buttonDelete = (Button) dialog.findViewById(R.id.button_delete);
     final Button buttonSave   = (Button) dialog.findViewById(R.id.button_save);
 
     inputRecipient.setText(listItem.recipient);
-    inputSender.setText(
-      listItem.sender.isEmpty() ? "*" : listItem.sender
-    );
+    inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
+    inputBody.setText(listItem.bodyMatch == null ? "" : listItem.bodyMatch);
+    inputRegex.setChecked(listItem.isRegex);
 
     if (isAdd) {
       buttonDelete.setText(R.string.label_button_cancel);
@@ -163,25 +173,18 @@ public class RecipientListActivity extends Activity {
           new_sender = "*";
         }
 
-        final boolean same_recipient = new_recipient.equals(listItem.recipient);
-        final boolean same_sender    = new_sender.equals(listItem.sender);
+        String new_body = inputBody.getText().toString().trim();
+        boolean new_regex = inputRegex.isChecked();
 
         if (new_recipient.equals("")) {
           Toast.makeText(RecipientListActivity.this, getResources().getString(R.string.error_missing_required_value), Toast.LENGTH_SHORT).show();
           return;
         }
 
-        if (same_recipient && same_sender) {
-          dialog.dismiss();
-          return;
-        }
-
-        if (!same_recipient) {
-          listItem.recipient = new_recipient;
-        }
-        if (!same_sender) {
-          listItem.sender = new_sender;
-        }
+        listItem.recipient = new_recipient;
+        listItem.sender = new_sender;
+        listItem.bodyMatch = new_body;
+        listItem.isRegex = new_regex;
 
         if (isAdd) {
           if (!listItems.add(listItem)) {

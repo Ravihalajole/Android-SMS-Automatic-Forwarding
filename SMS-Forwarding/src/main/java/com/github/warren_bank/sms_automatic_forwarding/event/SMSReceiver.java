@@ -65,11 +65,10 @@ public class SMSReceiver extends BroadcastReceiver {
 
       if (sender_phone_number != null) {
         try {
-          ArrayList<String> recipients = RecipientListItem.match(listItems, sender_phone_number);
+          String body = fullBody.toString().trim();
+          ArrayList<String> recipients = RecipientListItem.match(listItems, sender_phone_number, body);
 
           if (!recipients.isEmpty()) {
-            String body = fullBody.toString().trim();
-
             if (!body.isEmpty()) {
               Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
 

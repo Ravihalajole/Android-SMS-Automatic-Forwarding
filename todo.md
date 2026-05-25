@@ -13,8 +13,8 @@
 - [x] Expand input sanitization regex to support email addresses and complex sender IDs without corruption.
 
 ## Backlog: Rule Engine Enhancements
-- [ ] Implement Regex Pattern Matching for sender numbers and message body.
-- [ ] Add Body Text Filtering (whitelist/blacklist keywords).
+- [x] Implement Regex Pattern Matching for sender numbers and message body.
+- [x] Add Body Text Filtering (whitelist/blacklist keywords).
 - [ ] Introduce Scheduled Forwarding constraints (Time-of-Day, Day-of-Week).
 - [ ] Enable Rule Prioritization via drag-and-drop reordering.
 
