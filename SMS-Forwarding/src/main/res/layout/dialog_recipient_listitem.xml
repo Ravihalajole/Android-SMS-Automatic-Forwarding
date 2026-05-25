@@ -3,26 +3,23 @@
   xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
-  android:background="@android:color/transparent"
-  android:padding="24dp">
+  android:background="@android:color/transparent">
 
   <LinearLayout
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/oneui_card_bg"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp"
-    android:paddingTop="32dp"
-    android:paddingBottom="24dp">
+    android:padding="24dp">
 
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/label_recipient"
-      android:textColor="@color/oneui_primary"
-      android:textSize="14sp"
-      android:textStyle="bold" />
+      android:textColor="@color/oneui_text_primary"
+      android:textSize="15sp"
+      android:textStyle="bold"
+      android:layout_marginBottom="8dp" />
 
     <EditText
       android:id="@+id/input_recipient"
@@ -30,27 +27,22 @@
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
       android:scrollHorizontally="false"
-      android:textSize="18sp"
-      android:background="@null"
-      android:paddingTop="12dp"
-      android:paddingBottom="12dp"
+      android:textSize="16sp"
+      android:background="@drawable/oneui_edittext_bg"
+      android:padding="16dp"
       android:textColor="@color/oneui_text_primary"
       android:hint="Enter phone numbers"
-      android:textColorHint="@color/oneui_text_secondary" />
-
-    <View
-      android:layout_width="match_parent"
-      android:layout_height="1dp"
-      android:background="@color/oneui_divider"
-      android:layout_marginBottom="28dp" />
+      android:textColorHint="@color/oneui_text_secondary"
+      android:layout_marginBottom="24dp" />
 
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/label_sender"
-      android:textColor="@color/oneui_primary"
-      android:textSize="14sp"
-      android:textStyle="bold" />
+      android:textColor="@color/oneui_text_primary"
+      android:textSize="15sp"
+      android:textStyle="bold"
+      android:layout_marginBottom="8dp" />
 
     <EditText
       android:id="@+id/input_sender"
@@ -58,47 +50,45 @@
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
       android:scrollHorizontally="false"
-      android:textSize="18sp"
-      android:background="@null"
-      android:paddingTop="12dp"
-      android:paddingBottom="12dp"
+      android:textSize="16sp"
+      android:background="@drawable/oneui_edittext_bg"
+      android:padding="16dp"
       android:textColor="@color/oneui_text_primary"
       android:hint="*"
-      android:textColorHint="@color/oneui_text_secondary" />
+      android:textColorHint="@color/oneui_text_secondary"
+      android:layout_marginBottom="32dp" />
 
-    <View
-      android:layout_width="match_parent"
-      android:layout_height="1dp"
-      android:background="@color/oneui_divider"
-      android:layout_marginBottom="40dp" />
-
-    <!-- Perfectly arranged Dialog Control Actions for seamless thumb operation -->
     <LinearLayout
       android:orientation="horizontal"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      style="?android:attr/buttonBarStyle">
+      android:layout_height="wrap_content">
 
       <Button
         android:id="@+id/button_delete"
         android:layout_width="0dp"
-        android:layout_height="54dp"
+        android:layout_height="52dp"
         android:layout_weight="1"
+        android:layout_marginEnd="8dp"
         android:text="@string/label_button_delete"
-        style="?android:attr/buttonBarButtonStyle"
+        android:background="@drawable/oneui_button_secondary"
         android:textColor="@color/oneui_danger"
-        android:textSize="16sp" />
+        android:stateListAnimator="@null"
+        android:textStyle="bold"
+        android:textSize="15sp" />
 
+    <!-- Perfectly arranged Dialog Control Actions for seamless thumb operation -->
       <Button
         android:id="@+id/button_save"
         android:layout_width="0dp"
-        android:layout_height="54dp"
+        android:layout_height="52dp"
         android:layout_weight="1"
+        android:layout_marginStart="8dp"
         android:text="@string/label_button_save"
-        style="?android:attr/buttonBarButtonStyle"
-        android:textColor="@color/oneui_primary"
+        android:background="@drawable/oneui_button_primary"
+        android:textColor="#FFFFFF"
+        android:stateListAnimator="@null"
         android:textStyle="bold"
-        android:textSize="16sp" />
+        android:textSize="15sp" />
 
     </LinearLayout>
 

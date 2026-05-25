@@ -116,7 +116,13 @@ public class RecipientListActivity extends Activity {
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
     dialog.setContentView(R.layout.dialog_recipient_listitem);
     dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-    dialog.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+    
+    // Set explicit margins to mimic a standard dialog floating card
+    android.view.WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+    params.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+    params.height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+    dialog.getWindow().setAttributes(params);
+    dialog.getWindow().getDecorView().setPadding(64, 0, 64, 0);
 
     final EditText inputRecipient = (EditText) dialog.findViewById(R.id.input_recipient);
     final EditText inputSender    = (EditText) dialog.findViewById(R.id.input_sender);

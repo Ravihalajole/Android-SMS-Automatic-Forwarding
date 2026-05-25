@@ -38,8 +38,8 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:src="@android:drawable/ic_menu_preferences"
-        android:tint="@color/oneui_text_secondary"
+        android:src="@drawable/ic_oneui_settings"
+        android:tint="@color/oneui_text_primary"
         android:contentDescription="@string/menu_settings" />
     </RelativeLayout>
   </LinearLayout>
