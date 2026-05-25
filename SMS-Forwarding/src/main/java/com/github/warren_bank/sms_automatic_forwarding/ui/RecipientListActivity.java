@@ -206,6 +206,7 @@ public class RecipientListActivity extends Activity {
     currentRecipientInput = inputRecipient;
     final EditText inputBody      = (EditText) dialog.findViewById(R.id.input_body);
     final Switch inputRegex       = (Switch) dialog.findViewById(R.id.input_regex);
+    final ImageButton btnRegexHelp = (ImageButton) dialog.findViewById(R.id.btn_regex_help);
 
     final Button buttonDelete = (Button) dialog.findViewById(R.id.button_delete);
     final Button buttonSave   = (Button) dialog.findViewById(R.id.button_save);
@@ -228,6 +229,17 @@ public class RecipientListActivity extends Activity {
     inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
     inputBody.setText(listItem.bodyMatch == null ? "" : listItem.bodyMatch);
     inputRegex.setChecked(listItem.isRegex);
+
+    btnRegexHelp.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            new android.app.AlertDialog.Builder(RecipientListActivity.this)
+                .setTitle("Regular Expressions")
+                .setMessage("When enabled, Regex is evaluated against BOTH the Sender and Message Body fields.\n\nExamples:\n• Sender: ^\\+1.* (Starts with +1)\n• Sender: .*1234$ (Ends with 1234)\n• Body: (?i).*urgent.* (Contains 'urgent', case-insensitive)")
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+        }
+    });
 
     if (isAdd) {
       buttonDelete.setText(R.string.label_button_cancel);
