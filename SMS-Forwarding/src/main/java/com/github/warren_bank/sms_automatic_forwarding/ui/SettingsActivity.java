@@ -10,6 +10,7 @@ import android.preference.PreferenceFragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ListView;
 
 public final class SettingsActivity extends PreferenceActivity {
   public static Intent getStartIntent(Context context) {
@@ -47,7 +48,6 @@ public final class SettingsActivity extends PreferenceActivity {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
       View view = super.onCreateView(inflater, container, savedInstanceState);
 
-      // fix for Android 15+ edge-to-edge layout enforcement
       if (view != null)
         view.setFitsSystemWindows(true);
 
