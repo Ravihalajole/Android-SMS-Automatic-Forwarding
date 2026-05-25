@@ -121,12 +121,13 @@
     <Button
       android:id="@+id/btn_action_add"
       android:layout_width="match_parent"
-      android:layout_height="56dp"
+      android:layout_height="52dp"
       android:text="+ Add rule"
       android:textColor="#FFFFFF"
-      android:textSize="16sp"
+      android:textSize="15sp"
       android:textStyle="bold"
-      android:background="@color/oneui_primary" />
+      android:background="@drawable/oneui_button_primary"
+      android:stateListAnimator="@null" />
   </LinearLayout>
 
 </RelativeLayout>
