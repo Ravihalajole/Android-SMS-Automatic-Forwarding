@@ -90,6 +90,7 @@ public class SMSReceiver extends BroadcastReceiver {
     if (pdus == null) {
       return new SmsMessage;
     }
+    SmsMessage[] msgs = new SmsMessage[pdus.length];
     final String format = extras.getString("format", "3gpp");
     final SmsMessage[] messages = new SmsMessage[pdus.length];
 

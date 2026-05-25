@@ -20,7 +20,7 @@
   <!-- Preferences -->
   <string translatable="false" name="pref_custom_template_key">pref_custom_template</string>
   <string name="pref_custom_template_title">Custom SMS Template</string>
-  <string name="pref_custom_template_summary">Variables: %SENDER%, %NAME%, %BODY%</string>
+  <string name="pref_custom_template_summary" formatted="false">Variables: %SENDER%, %NAME%, %BODY%</string>
   <string translatable="false" name="pref_custom_template_default_value">FWD %NAME%:\n%BODY%</string>
 
   <string translatable="false" name="pref_sim_key">pref_sim</string>
