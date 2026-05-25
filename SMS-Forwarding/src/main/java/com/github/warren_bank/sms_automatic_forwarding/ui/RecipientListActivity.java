@@ -16,14 +16,14 @@ import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.Switch;
 import android.widget.Toast;
 import java.util.ArrayList;
 
 public class RecipientListActivity extends Activity {
-  private android.widget.Switch inputEnable;
+  private Switch inputEnable;
   private ListView listView;
 
   private ArrayList<RecipientListItem>    listItems;
@@ -38,7 +38,7 @@ public class RecipientListActivity extends Activity {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_recipient_list);
 
-    inputEnable = (android.widget.Switch) findViewById(R.id.input_enable);
+    inputEnable = (Switch) findViewById(R.id.input_enable);
     listView    = (ListView) findViewById(R.id.listview);
 
     listItems   = Preferences.getRecipientListItems(RecipientListActivity.this);
