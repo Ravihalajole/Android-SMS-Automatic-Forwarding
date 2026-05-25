@@ -19,7 +19,7 @@ public class SMSReceiver extends BroadcastReceiver {
   private static final String TAG          = "SMSReceiver";
   private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
 
-  public void onReceive(Context context, Intent intent) {
+  public void onReceive(final Context context, Intent intent) {
     if (!Preferences.isEnabled(context))
       return;
 
@@ -35,57 +35,68 @@ public class SMSReceiver extends BroadcastReceiver {
       return;
 
     if (action.equals(SMS_RECEIVED)) {
-      final SmsMessage[] messages = get_SmsMessages(extras);
+      final PendingResult pendingResult = goAsync();
 
-      if (messages.length == 0) return;
+      new Thread(new Runnable() {
+        @Override
+        public void run() {
+          try {
+            final SmsMessage[] messages = get_SmsMessages(extras);
 
-      String sender_phone_number = null;
-      StringBuilder fullBody = new StringBuilder();
+            if (messages.length == 0) return;
 
-      // Aggregate all message parts first
-      for (SmsMessage message : messages) {
-        if (message == null)
-          continue;
+            String sender_phone_number = null;
+            StringBuilder fullBody = new StringBuilder();
 
-        try {
-          if (sender_phone_number == null) {
-            String address = message.getOriginatingAddress();
-            if (address != null) {
-              sender_phone_number = address.trim();
-            }
-          }
+            // Aggregate all message parts first
+            for (SmsMessage message : messages) {
+              if (message == null)
+                continue;
 
-          String bodyPart = message.getMessageBody();
-          if (bodyPart != null) {
-            fullBody.append(bodyPart);
-          }
-        } catch (Exception e) {
-          Log.e(TAG, "Error parsing SMS part", e);
-        }
-      }
+              try {
+                if (sender_phone_number == null) {
+                  String address = message.getOriginatingAddress();
+                  if (address != null) {
+                    sender_phone_number = address.trim();
+                  }
+                }
 
-      if (sender_phone_number != null) {
-        try {
-          String body = fullBody.toString().trim();
-          ArrayList<String> recipients = RecipientListItem.match(listItems, sender_phone_number, body);
-
-          if (!recipients.isEmpty()) {
-            if (!body.isEmpty()) {
-              Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
-
-              String sender_contact_name = null;
-              if (PreferencesMgr.is_contact_name_enabled(context)) {
-                sender_contact_name = Contacts.getContactName(context, sender_phone_number);
+                String bodyPart = message.getMessageBody();
+                if (bodyPart != null) {
+                  fullBody.append(bodyPart);
+                }
+              } catch (Exception e) {
+                Log.e(TAG, "Error parsing SMS part", e);
               }
-
-              SMSSender.forward(context, recipients, sender_phone_number, sender_contact_name, body);
             }
+
+            if (sender_phone_number != null) {
+              try {
+                String body = fullBody.toString().trim();
+                ArrayList<String> recipients = RecipientListItem.match(listItems, sender_phone_number, body);
+
+                if (!recipients.isEmpty()) {
+                  if (!body.isEmpty()) {
+                    Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
+
+                    String sender_contact_name = null;
+                    if (PreferencesMgr.is_contact_name_enabled(context)) {
+                      sender_contact_name = Contacts.getContactName(context, sender_phone_number);
+                    }
+
+                    SMSSender.forward(context, recipients, sender_phone_number, sender_contact_name, body);
+                  }
+                }
+              }
+              catch (Exception e) {
+                Log.e(TAG, "Error forwarding SMS", e);
+              }
+            }
+          } finally {
+            pendingResult.finish();
           }
         }
-        catch (Exception e) {
-          Log.e(TAG, "Error forwarding SMS", e);
-        }
-      }
+      }).start();
     }
   }
 

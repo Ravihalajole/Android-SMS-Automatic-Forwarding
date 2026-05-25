@@ -63,9 +63,6 @@ public class RecipientListActivity extends Activity {
         if (item.isRegex) {
             ruleText += "\n(Regex Matching Enabled)";
         }
-        if (item.enableSchedule) {
-            ruleText += String.format("\nSchedule: %02d:%02d - %02d:%02d", item.startHour, item.startMinute, item.endHour, item.endMinute);
-        }
         txtSender.setText(ruleText);
         
         android.widget.ImageButton btnUp = (android.widget.ImageButton) convertView.findViewById(R.id.btn_move_up);
@@ -171,19 +168,6 @@ public class RecipientListActivity extends Activity {
     final EditText inputBody      = (EditText) dialog.findViewById(R.id.input_body);
     final Switch inputRegex       = (Switch) dialog.findViewById(R.id.input_regex);
 
-    final Switch inputSchedule = (Switch) dialog.findViewById(R.id.input_schedule);
-    final android.widget.LinearLayout layoutSchedule = (android.widget.LinearLayout) dialog.findViewById(R.id.layout_schedule_details);
-    final Button btnStart = (Button) dialog.findViewById(R.id.btn_start_time);
-    final Button btnEnd = (Button) dialog.findViewById(R.id.btn_end_time);
-    final android.widget.CheckBox[] chkDays = new android.widget.CheckBox[7];
-    chkDays[0] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sun);
-    chkDays[1] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_mon);
-    chkDays[2] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_tue);
-    chkDays[3] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_wed);
-    chkDays[4] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_thu);
-    chkDays[5] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_fri);
-    chkDays[6] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sat);
-
     final Button buttonDelete = (Button) dialog.findViewById(R.id.button_delete);
     final Button buttonSave   = (Button) dialog.findViewById(R.id.button_save);
 
@@ -191,49 +175,6 @@ public class RecipientListActivity extends Activity {
     inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
     inputBody.setText(listItem.bodyMatch == null ? "" : listItem.bodyMatch);
     inputRegex.setChecked(listItem.isRegex);
-
-    inputSchedule.setChecked(listItem.enableSchedule);
-    layoutSchedule.setVisibility(listItem.enableSchedule ? View.VISIBLE : View.GONE);
-    inputSchedule.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-        @Override
-        public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
-            layoutSchedule.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-        }
-    });
-
-    final int[] times = {listItem.startHour, listItem.startMinute, listItem.endHour, listItem.endMinute};
-    btnStart.setText(String.format("Start: %02d:%02d", times[0], times[1]));
-    btnEnd.setText(String.format("End: %02d:%02d", times[2], times[3]));
-
-    btnStart.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            new android.app.TimePickerDialog(RecipientListActivity.this, new android.app.TimePickerDialog.OnTimeSetListener() {
-                @Override
-                public void onTimeSet(android.widget.TimePicker view, int h, int m) {
-                    times[0] = h; times[1] = m;
-                    btnStart.setText(String.format("Start: %02d:%02d", h, m));
-                }
-            }, times[0], times[1], true).show();
-        }
-    });
-
-    btnEnd.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            new android.app.TimePickerDialog(RecipientListActivity.this, new android.app.TimePickerDialog.OnTimeSetListener() {
-                @Override
-                public void onTimeSet(android.widget.TimePicker view, int h, int m) {
-                    times[2] = h; times[3] = m;
-                    btnEnd.setText(String.format("End: %02d:%02d", h, m));
-                }
-            }, times[2], times[3], true).show();
-        }
-    });
-
-    if (listItem.activeDays != null && listItem.activeDays.length == 7) {
-        for(int i=0; i<7; i++) chkDays[i].setChecked(listItem.activeDays[i]);
-    }
 
     if (isAdd) {
       buttonDelete.setText(R.string.label_button_cancel);
@@ -272,12 +213,6 @@ public class RecipientListActivity extends Activity {
         listItem.sender = new_sender;
         listItem.bodyMatch = new_body;
         listItem.isRegex = new_regex;
-
-        listItem.enableSchedule = inputSchedule.isChecked();
-        listItem.startHour = times[0]; listItem.startMinute = times[1];
-        listItem.endHour = times[2]; listItem.endMinute = times[3];
-        if (listItem.activeDays == null || listItem.activeDays.length != 7) listItem.activeDays = new boolean[7];
-        for(int i=0; i<7; i++) listItem.activeDays[i] = chkDays[i].isChecked();
 
         if (isAdd) {
           if (!listItems.add(listItem)) {

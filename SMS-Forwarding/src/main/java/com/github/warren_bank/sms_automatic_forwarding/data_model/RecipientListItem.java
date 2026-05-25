@@ -11,19 +11,12 @@ public final class RecipientListItem {
   public String sender;
   public String bodyMatch;
   public boolean isRegex;
-  public boolean enableSchedule;
-  public int startHour, startMinute, endHour, endMinute;
-  public boolean[] activeDays;
 
   public RecipientListItem() {
     this.recipient = "";
     this.sender    = "";
     this.bodyMatch = "";
     this.isRegex   = false;
-    this.enableSchedule = false;
-    this.startHour = 0; this.startMinute = 0;
-    this.endHour = 23; this.endMinute = 59;
-    this.activeDays = new boolean[]{true, true, true, true, true, true, true};
   }
 
   public RecipientListItem(String recipient, String sender) {
@@ -31,10 +24,6 @@ public final class RecipientListItem {
     this.sender    = sender;
     this.bodyMatch = "";
     this.isRegex   = false;
-    this.enableSchedule = false;
-    this.startHour = 0; this.startMinute = 0;
-    this.endHour = 23; this.endMinute = 59;
-    this.activeDays = new boolean[]{true, true, true, true, true, true, true};
   }
 
   @Override
@@ -67,22 +56,6 @@ public final class RecipientListItem {
     for (int i=0; i < arrayList.size(); i++) {
       try {
         item = arrayList.get(i);
-
-        if (item.enableSchedule && item.activeDays != null && item.activeDays.length == 7) {
-            java.util.Calendar c = java.util.Calendar.getInstance();
-            int dayOfWeek = c.get(java.util.Calendar.DAY_OF_WEEK) - 1;
-            if (!item.activeDays[dayOfWeek]) continue;
-
-            int currentMins = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE);
-            int startMins = item.startHour * 60 + item.startMinute;
-            int endMins = item.endHour * 60 + item.endMinute;
-
-            if (startMins <= endMins) {
-                if (currentMins < startMins || currentMins > endMins) continue;
-            } else {
-                if (currentMins < startMins && currentMins > endMins) continue;
-            }
-        }
 
         if (item.isRegex) {
           boolean senderMatches = true;

@@ -73,7 +73,7 @@ public class PreferencesMgr {
 
     SharedPreferences prefs = getPrefs(context);
     String history = prefs.getString("RATE_LIMIT_HISTORY", "");
-    long now = System.currentTimeMillis();
+    long now = android.os.SystemClock.elapsedRealtime();
     long oneMinuteAgo = now - 60000;
 
     java.util.ArrayList<Long> validTimestamps = new java.util.ArrayList<Long>();
