@@ -23,7 +23,7 @@ import android.widget.Toast;
 import java.util.ArrayList;
 
 public class RecipientListActivity extends Activity {
-  private CheckBox inputEnable;
+  private android.widget.Switch inputEnable;
   private ListView listView;
 
   private ArrayList<RecipientListItem>    listItems;
@@ -38,7 +38,7 @@ public class RecipientListActivity extends Activity {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_recipient_list);
 
-    inputEnable = (CheckBox) findViewById(R.id.input_enable);
+    inputEnable = (android.widget.Switch) findViewById(R.id.input_enable);
     listView    = (ListView) findViewById(R.id.listview);
 
     listItems   = Preferences.getRecipientListItems(RecipientListActivity.this);
