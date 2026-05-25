@@ -36,36 +36,52 @@ public class SMSReceiver extends BroadcastReceiver {
     if (action.equals(SMS_RECEIVED)) {
       final SmsMessage[] messages = get_SmsMessages(extras);
 
-      String sender_phone_number   = null;
-      ArrayList<String> recipients = null;
-      String body                  = null;
-      String sender_contact_name   = null;
+      if (messages.length == 0) return;
 
+      String sender_phone_number = null;
+      StringBuilder fullBody = new StringBuilder();
+
+      // Aggregate all message parts first
       for (SmsMessage message : messages) {
         if (message == null)
           continue;
 
         try {
-          sender_phone_number = message.getOriginatingAddress().trim();
-          recipients          = RecipientListItem.match(listItems, sender_phone_number);
+          if (sender_phone_number == null) {
+            String address = message.getOriginatingAddress();
+            if (address != null) {
+              sender_phone_number = address.trim();
+            }
+          }
+
+          String bodyPart = message.getMessageBody();
+          if (bodyPart != null) {
+            fullBody.append(bodyPart);
+          }
+        } catch (Exception e) {
+          Log.e(TAG, "Error parsing SMS part", e);
+        }
+      }
+
+      if (sender_phone_number != null) {
+        try {
+          ArrayList<String> recipients = RecipientListItem.match(listItems, sender_phone_number);
 
           if (!recipients.isEmpty()) {
-            body = message.getMessageBody();
+            String body = fullBody.toString().trim();
 
-            if (body != null) {
-              body = body.trim();
+            if (!body.isEmpty()) {
+              Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
 
-              if (!body.isEmpty()) {
-                Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
+              String sender_contact_name = Contacts.getContactName(context, sender_phone_number);
 
-                sender_contact_name = Contacts.getContactName(context, sender_phone_number);
-
-                SMSSender.forward(context, recipients, sender_phone_number, sender_contact_name, body);
-              }
+              SMSSender.forward(context, recipients, sender_phone_number, sender_contact_name, body);
             }
           }
         }
-        catch (Exception e) { continue; }
+        catch (Exception e) {
+          Log.e(TAG, "Error forwarding SMS", e);
+        }
       }
     }
   }

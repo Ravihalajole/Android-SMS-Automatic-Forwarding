@@ -5,3 +5,5 @@
 - [x] Inject modern One UI Pill-Style Primary Action Controller Button anchored cleanly inside viewport bottom interaction range.
 - [x] Convert Settings screen and list items to follow modern One UI rounded card containers and custom visual hierarchy.
 - [x] Style dialog frames dynamically to prevent harsh edge-to-edge system themes and add clear text context.
+- [x] Fix SMS receiver multi-part message fragmentation bug.
+- [x] Add null safety for getOriginatingAddress in SMS parser.
