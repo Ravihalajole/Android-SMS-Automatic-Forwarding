@@ -12,6 +12,7 @@
     android:layout_height="wrap_content"
     android:padding="24dp">
 
+    <!-- Subtitle Input Header Identifier Tag -->
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
@@ -34,8 +35,9 @@
       android:layout_width="match_parent"
       android:layout_height="1dp"
       android:background="@color/oneui_divider"
-      android:layout_marginBottom="20dp" />
+      android:layout_marginBottom="24dp" />
 
+    <!-- Subtitle Input Header Identifier Tag -->
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
@@ -58,8 +60,9 @@
       android:layout_width="match_parent"
       android:layout_height="1dp"
       android:background="@color/oneui_divider"
-      android:layout_marginBottom="24dp" />
+      android:layout_marginBottom="32dp" />
 
+    <!-- Flat Borderless Dialog Actions Button Bar -->
     <LinearLayout
       android:orientation="horizontal"
       android:layout_width="match_parent"
@@ -73,7 +76,8 @@
         android:layout_weight="1"
         android:text="@string/label_button_delete"
         style="?android:attr/buttonBarButtonStyle"
-        android:textColor="@color/oneui_danger" />
+        android:textColor="@color/oneui_danger"
+        android:textSize="15sp" />
 
       <Button
         android:id="@+id/button_save"
@@ -83,7 +87,8 @@
         android:text="@string/label_button_save"
         style="?android:attr/buttonBarButtonStyle"
         android:textColor="@color/oneui_primary"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:textSize="15sp" />
 
     </LinearLayout>
 
