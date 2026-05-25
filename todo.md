@@ -16,7 +16,7 @@
 - [x] Implement Regex Pattern Matching for sender numbers and message body.
 - [x] Add Body Text Filtering (whitelist/blacklist keywords).
 - [x] Introduce Scheduled Forwarding constraints (Time-of-Day, Day-of-Week).
-- [ ] Enable Rule Prioritization via drag-and-drop reordering.
+- [x] Enable Rule Prioritization via manual reordering controls (Move Up/Down).
 
 ## Backlog: Settings & Customization
 - [ ] Add Dual-SIM Routing toggle.

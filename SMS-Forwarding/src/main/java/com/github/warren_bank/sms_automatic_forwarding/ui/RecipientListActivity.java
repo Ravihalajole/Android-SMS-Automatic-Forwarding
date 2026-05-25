@@ -67,6 +67,34 @@ public class RecipientListActivity extends Activity {
             ruleText += String.format("\nSchedule: %02d:%02d - %02d:%02d", item.startHour, item.startMinute, item.endHour, item.endMinute);
         }
         txtSender.setText(ruleText);
+        
+        android.widget.ImageButton btnUp = (android.widget.ImageButton) convertView.findViewById(R.id.btn_move_up);
+        android.widget.ImageButton btnDown = (android.widget.ImageButton) convertView.findViewById(R.id.btn_move_down);
+        
+        final int pos = position;
+        btnUp.setVisibility(pos == 0 ? View.INVISIBLE : View.VISIBLE);
+        btnDown.setVisibility(pos == getCount() - 1 ? View.INVISIBLE : View.VISIBLE);
+        
+        btnUp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                RecipientListItem current = listItems.remove(pos);
+                listItems.add(pos - 1, current);
+                Preferences.setRecipientListItems(RecipientListActivity.this, listItems);
+                notifyDataSetChanged();
+            }
+        });
+        
+        btnDown.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                RecipientListItem current = listItems.remove(pos);
+                listItems.add(pos + 1, current);
+                Preferences.setRecipientListItems(RecipientListActivity.this, listItems);
+                notifyDataSetChanged();
+            }
+        });
+        
         return convertView;
       }
     };
