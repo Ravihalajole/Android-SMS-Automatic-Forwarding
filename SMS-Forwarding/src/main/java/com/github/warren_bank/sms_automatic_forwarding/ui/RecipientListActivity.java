@@ -123,29 +123,39 @@ public class RecipientListActivity extends Activity {
       }
     });
 
+    inputEnable.setEnabled(true);
+    inputEnable.setClickable(true);
+
     if (RuntimePermissions.isEnabled(RecipientListActivity.this)) {
       OptionalRuntimePermissions.requestPermissions(RecipientListActivity.this);
-
       inputEnable.setChecked(Preferences.isEnabled(RecipientListActivity.this));
-      inputEnable.setEnabled(true);
-      inputEnable.setClickable(true);
-
-      inputEnable.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-          Preferences.setEnabled(RecipientListActivity.this, inputEnable.isChecked());
-        }
-      });
-    }
-    else {
+    } else {
       inputEnable.setChecked(false);
-      inputEnable.setEnabled(false);
-      inputEnable.setClickable(false);
-
       if (Preferences.isEnabled(RecipientListActivity.this)) {
         Preferences.setEnabled(RecipientListActivity.this, false);
       }
     }
+
+    inputEnable.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        if (inputEnable.isChecked()) {
+          if (RuntimePermissions.isEnabled(RecipientListActivity.this)) {
+            Preferences.setEnabled(RecipientListActivity.this, true);
+          } else {
+            inputEnable.setChecked(false);
+          }
+        } else {
+          Preferences.setEnabled(RecipientListActivity.this, false);
+        }
+      }
+    });
+  }
+
+  @Override
+  public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    RuntimePermissions.onRequestPermissionsResult(this, requestCode, permissions, grantResults);
   }
 
   @Override

@@ -44,7 +44,10 @@ public final class RuntimePermissions {
       return;
 
     for (int result : grantResults) {
-      if (result != PackageManager.PERMISSION_GRANTED) return;
+      if (result != PackageManager.PERMISSION_GRANTED) {
+        android.widget.Toast.makeText(activity, "SMS permissions are strictly required for forwarding", android.widget.Toast.LENGTH_LONG).show();
+        return;
+      }
     }
 
     activity.recreate();
