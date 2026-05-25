@@ -9,6 +9,12 @@
     android:summary="@string/pref_custom_template_summary"
     android:defaultValue="@string/pref_custom_template_default_value" />
 
+  <SwitchPreference
+    android:key="@string/pref_enable_contact_name_key"
+    android:title="@string/pref_enable_contact_name_title"
+    android:summary="@string/pref_enable_contact_name_summary"
+    android:defaultValue="true" />
+
   <ListPreference
     android:key="@string/pref_sim_key"
     android:title="@string/pref_sim_title"

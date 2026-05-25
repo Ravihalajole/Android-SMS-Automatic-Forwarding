@@ -4,6 +4,7 @@ import com.github.warren_bank.sms_automatic_forwarding.R;
 import com.github.warren_bank.sms_automatic_forwarding.data_model.Contacts;
 import com.github.warren_bank.sms_automatic_forwarding.data_model.Preferences;
 import com.github.warren_bank.sms_automatic_forwarding.data_model.RecipientListItem;
+import com.github.warren_bank.sms_automatic_forwarding.utils.PreferencesMgr;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -72,7 +73,10 @@ public class SMSReceiver extends BroadcastReceiver {
             if (!body.isEmpty()) {
               Log.i(TAG, "SMS received.\nfrom: " + sender_phone_number + "\nmessage: " + body);
 
-              String sender_contact_name = Contacts.getContactName(context, sender_phone_number);
+              String sender_contact_name = null;
+              if (PreferencesMgr.is_contact_name_enabled(context)) {
+                sender_contact_name = Contacts.getContactName(context, sender_phone_number);
+              }
 
               SMSSender.forward(context, recipients, sender_phone_number, sender_contact_name, body);
             }

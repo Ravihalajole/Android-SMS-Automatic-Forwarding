@@ -36,6 +36,12 @@ public class PreferencesMgr {
     );
   }
 
+  public static boolean is_contact_name_enabled(Context context) {
+    SharedPreferences prefs = getPrefs(context);
+    String pref_key = context.getString(R.string.pref_enable_contact_name_key);
+    return prefs.getBoolean(pref_key, true);
+  }
+
   public static int get_sim_slot(Context context) {
     String val = getPrefString(
       context,
