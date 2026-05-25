@@ -9,12 +9,12 @@
   <application
     android:icon="@drawable/launcher"
     android:label="@string/app_name"
+    android:theme="@style/app_theme"
     android:allowBackup="false">
 
     <activity
       android:name=".ui.RecipientListActivity"
       android:label="@string/app_name"
-      android:theme="@style/app_theme"
       android:configChanges="colorMode|density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
       android:launchMode="singleTop"
       android:exported="true">

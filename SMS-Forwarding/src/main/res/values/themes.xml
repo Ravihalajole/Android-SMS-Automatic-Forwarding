@@ -5,6 +5,8 @@
     <item name="android:windowActionBar">false</item>
     <item name="android:windowBackground">@color/oneui_background</item>
     <item name="android:colorPrimary">@color/oneui_primary</item>
+    <item name="android:textColorPrimary">@color/oneui_text_primary</item>
+    <item name="android:textColorSecondary">@color/oneui_text_secondary</item>
   </style>
   <style name="dialog_textview" parent="@android:style/TextAppearance">
     <item name="android:textColor">@color/oneui_primary</item>

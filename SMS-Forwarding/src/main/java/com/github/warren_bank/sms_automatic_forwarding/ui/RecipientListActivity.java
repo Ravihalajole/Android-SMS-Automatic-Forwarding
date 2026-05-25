@@ -112,9 +112,11 @@ public class RecipientListActivity extends Activity {
       : listItems.get(position)
     ;
 
-    final Dialog dialog = new Dialog(RecipientListActivity.this, R.style.app_theme);
+    final Dialog dialog = new Dialog(RecipientListActivity.this);
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
     dialog.setContentView(R.layout.dialog_recipient_listitem);
+    dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+    dialog.getWindow().setLayout(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
 
     final EditText inputRecipient = (EditText) dialog.findViewById(R.id.input_recipient);
     final EditText inputSender    = (EditText) dialog.findViewById(R.id.input_sender);
