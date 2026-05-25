@@ -3,21 +3,25 @@
   xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
-  android:background="@color/oneui_card_background"
+  android:background="@color/oneui_background"
   android:fillViewport="true">
 
   <LinearLayout
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="24dp">
+    android:paddingStart="28dp"
+    android:paddingEnd="28dp"
+    android:paddingTop="36dp"
+    android:paddingBottom="28dp">
 
-    <!-- Subtitle Input Header Identifier Tag -->
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/label_recipient"
-      style="@style/dialog_textview" />
+      android:textColor="@color/oneui_primary"
+      android:textSize="14sp"
+      android:textStyle="bold" />
 
     <EditText
       android:id="@+id/input_recipient"
@@ -25,24 +29,27 @@
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
       android:scrollHorizontally="false"
-      android:textSize="16sp"
+      android:textSize="18sp"
       android:background="@null"
-      android:paddingTop="8dp"
+      android:paddingTop="12dp"
       android:paddingBottom="12dp"
-      android:textColor="@color/oneui_text_primary" />
+      android:textColor="@color/oneui_text_primary"
+      android:hint="Enter phone numbers"
+      android:textColorHint="@color/oneui_text_secondary" />
 
     <View
       android:layout_width="match_parent"
       android:layout_height="1dp"
       android:background="@color/oneui_divider"
-      android:layout_marginBottom="24dp" />
+      android:layout_marginBottom="28dp" />
 
-    <!-- Subtitle Input Header Identifier Tag -->
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/label_sender"
-      style="@style/dialog_textview" />
+      android:textColor="@color/oneui_primary"
+      android:textSize="14sp"
+      android:textStyle="bold" />
 
     <EditText
       android:id="@+id/input_sender"
@@ -50,19 +57,21 @@
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
       android:scrollHorizontally="false"
-      android:textSize="16sp"
+      android:textSize="18sp"
       android:background="@null"
-      android:paddingTop="8dp"
+      android:paddingTop="12dp"
       android:paddingBottom="12dp"
-      android:textColor="@color/oneui_text_primary" />
+      android:textColor="@color/oneui_text_primary"
+      android:hint="*"
+      android:textColorHint="@color/oneui_text_secondary" />
 
     <View
       android:layout_width="match_parent"
       android:layout_height="1dp"
       android:background="@color/oneui_divider"
-      android:layout_marginBottom="32dp" />
+      android:layout_marginBottom="40dp" />
 
-    <!-- Flat Borderless Dialog Actions Button Bar -->
+    <!-- Perfectly arranged Dialog Control Actions for seamless thumb operation -->
     <LinearLayout
       android:orientation="horizontal"
       android:layout_width="match_parent"
@@ -72,23 +81,23 @@
       <Button
         android:id="@+id/button_delete"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="54dp"
         android:layout_weight="1"
         android:text="@string/label_button_delete"
         style="?android:attr/buttonBarButtonStyle"
         android:textColor="@color/oneui_danger"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 
       <Button
         android:id="@+id/button_save"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="54dp"
         android:layout_weight="1"
         android:text="@string/label_button_save"
         style="?android:attr/buttonBarButtonStyle"
         android:textColor="@color/oneui_primary"
         android:textStyle="bold"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 
     </LinearLayout>
 

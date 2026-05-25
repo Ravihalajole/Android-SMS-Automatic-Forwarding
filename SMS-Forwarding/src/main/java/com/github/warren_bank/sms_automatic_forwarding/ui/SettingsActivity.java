@@ -31,6 +31,19 @@ public final class SettingsActivity extends PreferenceActivity {
     }
 
     @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+      super.onActivityCreated(savedInstanceState);
+      if (getView() != null) {
+        ListView lv = (ListView) getView().findViewById(android.R.id.list);
+        if (lv != null) {
+          lv.setBackgroundColor(0xFF000000);
+          lv.setDivider(new android.graphics.drawable.ColorDrawable(0xFF1C1C1E));
+          lv.setDividerHeight(1);
+        }
+      }
+    }
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
       View view = super.onCreateView(inflater, container, savedInstanceState);
 
