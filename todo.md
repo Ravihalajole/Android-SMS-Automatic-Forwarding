@@ -7,3 +7,5 @@
 - [x] Style dialog frames dynamically to prevent harsh edge-to-edge system themes and add clear text context.
 - [x] Fix SMS receiver multi-part message fragmentation bug.
 - [x] Add null safety for getOriginatingAddress in SMS parser.
+- [x] Add null check for PDUs array in SMSReceiver to prevent NullPointerException.
+- [x] Add empty/null validation for divided message parts and recipient numbers in SMSSender.

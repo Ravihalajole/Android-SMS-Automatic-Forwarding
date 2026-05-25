@@ -30,11 +30,17 @@ public final class SMSSender {
     sender  = null;
     message = null;
 
+    if (parts == null || parts.isEmpty()) {
+      return;
+    }
+
     String recipient;
     for (int i=0; i < recipients.size(); i++) {
       try {
         recipient = recipients.get(i);
-        sms.sendMultipartTextMessage(recipient, null, parts, null, null);
+        if (recipient != null && !recipient.trim().isEmpty()) {
+          sms.sendMultipartTextMessage(recipient.trim(), null, parts, null, null);
+        }
       }
       catch(Exception e) { continue; }
     }
