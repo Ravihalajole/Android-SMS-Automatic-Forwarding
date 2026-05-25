@@ -20,8 +20,9 @@ public final class SettingsActivity extends PreferenceActivity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_settings);
 
-    getFragmentManager().beginTransaction().replace(android.R.id.content, new SettingsFragment()).commit();
+    getFragmentManager().beginTransaction().replace(R.id.settings_content, new SettingsFragment()).commit();
   }
 
   public static class SettingsFragment extends PreferenceFragment {
@@ -37,9 +38,11 @@ public final class SettingsActivity extends PreferenceActivity {
       if (getView() != null) {
         ListView lv = (ListView) getView().findViewById(android.R.id.list);
         if (lv != null) {
-          lv.setBackgroundColor(0xFF000000);
-          lv.setDivider(new android.graphics.drawable.ColorDrawable(0xFF1C1C1E));
+          lv.setBackgroundResource(R.drawable.oneui_card_bg);
+          lv.setDivider(new android.graphics.drawable.ColorDrawable(0xFF3A3A3C));
           lv.setDividerHeight(1);
+          lv.setPadding(0, 16, 0, 16);
+          lv.setClipToPadding(false);
         }
       }
     }

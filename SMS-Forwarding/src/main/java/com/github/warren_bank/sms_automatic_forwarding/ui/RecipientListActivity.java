@@ -41,7 +41,21 @@ public class RecipientListActivity extends Activity {
     btnAddRule  = (Button) findViewById(R.id.btn_action_add);
 
     listItems   = Preferences.getRecipientListItems(RecipientListActivity.this);
-    listAdapter = new ArrayAdapter<RecipientListItem>(RecipientListActivity.this, android.R.layout.simple_list_item_1, listItems);
+    listAdapter = new ArrayAdapter<RecipientListItem>(RecipientListActivity.this, R.layout.item_recipient, listItems) {
+      @Override
+      public View getView(int position, View convertView, android.view.ViewGroup parent) {
+        if (convertView == null) {
+          convertView = getLayoutInflater().inflate(R.layout.item_recipient, parent, false);
+        }
+        RecipientListItem item = getItem(position);
+        android.widget.TextView txtRecipient = (android.widget.TextView) convertView.findViewById(R.id.text_recipient);
+        android.widget.TextView txtSender = (android.widget.TextView) convertView.findViewById(R.id.text_sender);
+        
+        txtRecipient.setText("To: " + item.recipient);
+        txtSender.setText("Sender rule: " + (item.sender.isEmpty() ? "*" : item.sender));
+        return convertView;
+      }
+    };
     listView.setAdapter(listAdapter);
 
     listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
