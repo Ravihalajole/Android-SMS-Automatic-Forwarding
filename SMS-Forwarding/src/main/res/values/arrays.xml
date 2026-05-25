@@ -11,4 +11,16 @@
     <item>@string/pref_template_value_suffix</item>
   </string-array>
 
+  <string-array name="pref_sim_names">
+    <item>System Default</item>
+    <item>SIM 1</item>
+    <item>SIM 2</item>
+  </string-array>
+
+  <string-array translatable="false" name="pref_sim_values">
+    <item>-1</item>
+    <item>0</item>
+    <item>1</item>
+  </string-array>
+
 </resources>

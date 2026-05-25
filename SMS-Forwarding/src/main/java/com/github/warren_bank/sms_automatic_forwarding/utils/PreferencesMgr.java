@@ -36,4 +36,17 @@ public class PreferencesMgr {
     );
   }
 
+  public static int get_sim_slot(Context context) {
+    String val = getPrefString(
+      context,
+      R.string.pref_sim_key,
+      context.getString(R.string.pref_sim_default_value)
+    );
+    try {
+      return Integer.parseInt(val);
+    } catch (Exception e) {
+      return -1;
+    }
+  }
+
 }

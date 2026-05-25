@@ -11,4 +11,12 @@
     android:entries="@array/pref_template_names"
     android:entryValues="@array/pref_template_values" />
 
+  <ListPreference
+    android:key="@string/pref_sim_key"
+    android:title="@string/pref_sim_title"
+    android:summary="@string/pref_sim_summary"
+    android:defaultValue="@string/pref_sim_default_value"
+    android:entries="@array/pref_sim_names"
+    android:entryValues="@array/pref_sim_values" />
+
 </PreferenceScreen>

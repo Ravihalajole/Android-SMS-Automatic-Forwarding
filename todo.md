@@ -19,7 +19,7 @@
 - [x] Enable Rule Prioritization via manual reordering controls (Move Up/Down).
 
 ## Backlog: Settings & Customization
-- [ ] Add Dual-SIM Routing toggle.
+- [x] Add Dual-SIM Routing toggle.
 - [ ] Implement Rate Limiting & Loop Protection.
 - [ ] Create Prefix/Suffix Customization with raw text input and variables.
 - [ ] Build Local Execution Logs with auto-prune setting.

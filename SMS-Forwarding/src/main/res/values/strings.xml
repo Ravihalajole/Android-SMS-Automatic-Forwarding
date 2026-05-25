@@ -26,4 +26,9 @@
   <string translatable="false" name="pref_template_value_prefix">pref_template_value_prefix</string>
   <string translatable="false" name="pref_template_value_suffix">pref_template_value_suffix</string>
   <string translatable="false" name="pref_template_default_value">@string/pref_template_value_prefix</string>
+
+  <string translatable="false" name="pref_sim_key">pref_sim</string>
+  <string name="pref_sim_title">Dual-SIM Routing</string>
+  <string name="pref_sim_summary">Select which SIM to use for forwarding</string>
+  <string translatable="false" name="pref_sim_default_value">-1</string>
 </resources>

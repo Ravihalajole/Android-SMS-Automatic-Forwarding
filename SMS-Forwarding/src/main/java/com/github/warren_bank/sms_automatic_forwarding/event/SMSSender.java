@@ -11,6 +11,26 @@ public final class SMSSender {
 
   public static void forward(Context context, ArrayList<String> recipients, String sender_phone_number, String sender_contact_name, String body) {
     SmsManager sms = SmsManager.getDefault();
+    int simSlot = PreferencesMgr.get_sim_slot(context);
+
+    if (simSlot >= 0 && android.os.Build.VERSION.SDK_INT >= 22) {
+      try {
+        if (android.os.Build.VERSION.SDK_INT < 23 || context.checkSelfPermission(android.Manifest.permission.READ_PHONE_STATE) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+          android.telephony.SubscriptionManager subscriptionManager = android.telephony.SubscriptionManager.from(context);
+          java.util.List<android.telephony.SubscriptionInfo> activeSubscriptionInfoList = subscriptionManager.getActiveSubscriptionInfoList();
+          if (activeSubscriptionInfoList != null) {
+            for (android.telephony.SubscriptionInfo info : activeSubscriptionInfoList) {
+              if (info.getSimSlotIndex() == simSlot) {
+                sms = android.telephony.SmsManager.getSmsManagerForSubscriptionId(info.getSubscriptionId());
+                break;
+              }
+            }
+          }
+        }
+      } catch (Exception e) {
+        android.util.Log.e("SMSSender", "Failed to select specific SIM", e);
+      }
+    }
 
     String sender = context.getString(R.string.sms_sender_heading);
     if ((sender_contact_name != null) && !sender_contact_name.isEmpty()) {
