@@ -49,4 +49,56 @@ public class PreferencesMgr {
     }
   }
 
+  public static int get_rate_limit_per_minute(Context context) {
+    String val = getPrefString(
+      context,
+      R.string.pref_rate_limit_key,
+      context.getString(R.string.pref_rate_limit_default_value)
+    );
+    try {
+      return Integer.parseInt(val);
+    } catch (Exception e) {
+      return 0;
+    }
+  }
+
+  public static boolean enforce_rate_limit(Context context, int limit) {
+    if (limit <= 0) return true; // 0 means disabled/unlimited
+
+    SharedPreferences prefs = getPrefs(context);
+    String history = prefs.getString("RATE_LIMIT_HISTORY", "");
+    long now = System.currentTimeMillis();
+    long oneMinuteAgo = now - 60000;
+
+    java.util.ArrayList<Long> validTimestamps = new java.util.ArrayList<Long>();
+    if (!history.isEmpty()) {
+      String[] parts = history.split(",");
+      for (String p : parts) {
+        try {
+          long ts = Long.parseLong(p.trim());
+          if (ts >= oneMinuteAgo) {
+            validTimestamps.add(ts);
+          }
+        } catch(Exception e) {}
+      }
+    }
+
+    if (validTimestamps.size() >= limit) {
+      return false; // Rate limit exceeded
+    }
+
+    validTimestamps.add(now);
+    StringBuilder sb = new StringBuilder();
+    for (int i=0; i<validTimestamps.size(); i++) {
+      sb.append(validTimestamps.get(i));
+      if (i < validTimestamps.size() - 1) sb.append(",");
+    }
+
+    SharedPreferences.Editor editor = prefs.edit();
+    editor.putString("RATE_LIMIT_HISTORY", sb.toString());
+    editor.apply();
+
+    return true;
+  }
+
 }

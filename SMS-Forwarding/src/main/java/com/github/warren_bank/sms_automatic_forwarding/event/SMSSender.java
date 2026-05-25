@@ -10,6 +10,12 @@ import java.util.ArrayList;
 public final class SMSSender {
 
   public static void forward(Context context, ArrayList<String> recipients, String sender_phone_number, String sender_contact_name, String body) {
+    int rateLimit = PreferencesMgr.get_rate_limit_per_minute(context);
+    if (rateLimit > 0 && !PreferencesMgr.enforce_rate_limit(context, rateLimit)) {
+      android.util.Log.w("SMSSender", "Rate limit exceeded. Message from " + sender_phone_number + " dropped.");
+      return;
+    }
+
     SmsManager sms = SmsManager.getDefault();
     int simSlot = PreferencesMgr.get_sim_slot(context);
 

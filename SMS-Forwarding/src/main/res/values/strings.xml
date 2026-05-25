@@ -31,4 +31,9 @@
   <string name="pref_sim_title">Dual-SIM Routing</string>
   <string name="pref_sim_summary">Select which SIM to use for forwarding</string>
   <string translatable="false" name="pref_sim_default_value">-1</string>
+
+  <string translatable="false" name="pref_rate_limit_key">pref_rate_limit</string>
+  <string name="pref_rate_limit_title">Rate Limiting</string>
+  <string name="pref_rate_limit_summary">Maximum messages allowed to be forwarded per minute (Prevents infinite loops)</string>
+  <string translatable="false" name="pref_rate_limit_default_value">0</string>
 </resources>
