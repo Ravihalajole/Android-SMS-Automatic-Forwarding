@@ -28,10 +28,13 @@ public final class RecipientListItem {
   // helpers
 
   public static ArrayList<RecipientListItem> fromJson(String json) {
-    ArrayList<RecipientListItem> arrayList;
-    Gson gson = new Gson();
-    arrayList = gson.fromJson(json, new TypeToken<ArrayList<RecipientListItem>>(){}.getType());
-    return arrayList;
+    try {
+      Gson gson = new Gson();
+      ArrayList<RecipientListItem> arrayList = gson.fromJson(json, new TypeToken<ArrayList<RecipientListItem>>(){}.getType());
+      return (arrayList != null) ? arrayList : new ArrayList<RecipientListItem>();
+    } catch (Exception e) {
+      return new ArrayList<RecipientListItem>();
+    }
   }
 
   public static String toJson(ArrayList<RecipientListItem> arrayList) {
@@ -134,7 +137,8 @@ public final class RecipientListItem {
         ? "+"
         : "";
 
-      String numeric = input.replaceAll("[^A-Za-z0-9-]", "");
+      // Expanded to allow typical email gateway characters (@, .) and alphanumeric sender underscores
+      String numeric = input.replaceAll("[^A-Za-z0-9@._-]", "");
 
       return prefix + numeric;
     }

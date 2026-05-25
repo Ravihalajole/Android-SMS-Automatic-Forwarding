@@ -9,3 +9,5 @@
 - [x] Add null safety for getOriginatingAddress in SMS parser.
 - [x] Add null check for PDUs array in SMSReceiver to prevent NullPointerException.
 - [x] Add empty/null validation for divided message parts and recipient numbers in SMSSender.
+- [x] Fix potential JsonSyntaxException crashes when reading corrupt preferences in RecipientListItem.
+- [x] Expand input sanitization regex to support email addresses and complex sender IDs without corruption.
