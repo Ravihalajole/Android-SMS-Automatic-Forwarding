@@ -212,22 +212,18 @@ public class RecipientListActivity extends Activity {
 
     inputRecipient.setText(listItem.recipient);
 
-    if (com.github.warren_bank.sms_automatic_forwarding.utils.PreferencesMgr.is_contact_name_enabled(RecipientListActivity.this)) {
-        btnPickContact.setVisibility(View.VISIBLE);
-        btnPickContact.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                try {
-                    Intent intent = new Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
-                    startActivityForResult(intent, REQUEST_PICK_CONTACT);
-                } catch (Exception e) {
-                    Toast.makeText(RecipientListActivity.this, "Cannot open contacts", Toast.LENGTH_SHORT).show();
-                }
+    btnPickContact.setVisibility(View.VISIBLE);
+    btnPickContact.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
+                startActivityForResult(intent, REQUEST_PICK_CONTACT);
+            } catch (Exception e) {
+                Toast.makeText(RecipientListActivity.this, "Cannot open contacts", Toast.LENGTH_SHORT).show();
             }
-        });
-    } else {
-        btnPickContact.setVisibility(View.GONE);
-    }
+        }
+    });
 
     inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
     inputBody.setText(listItem.bodyMatch == null ? "" : listItem.bodyMatch);
