@@ -22,6 +22,8 @@ import android.widget.Toast;
 import java.util.ArrayList;
 
 public class RecipientListActivity extends Activity {
+  private static final int REQUEST_PICK_CONTACT = 1001;
+
   private Switch inputEnable;
   private ListView listView;
   private ImageButton btnSettings;
@@ -29,6 +31,8 @@ public class RecipientListActivity extends Activity {
 
   private ArrayList<RecipientListItem>    listItems;
   private ArrayAdapter<RecipientListItem> listAdapter;
+
+  private EditText currentRecipientInput;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -143,6 +147,37 @@ public class RecipientListActivity extends Activity {
     }
   }
 
+  @Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode == REQUEST_PICK_CONTACT && resultCode == Activity.RESULT_OK && data != null) {
+      try {
+        android.net.Uri contactUri = data.getData();
+        String[] projection = new String[]{android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER};
+        android.database.Cursor cursor = getContentResolver().query(contactUri, projection, null, null, null);
+        if (cursor != null) {
+          if (cursor.moveToFirst()) {
+            int numberIndex = cursor.getColumnIndex(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER);
+            String number = cursor.getString(numberIndex);
+            if (number != null && currentRecipientInput != null) {
+              number = number.replaceAll("[^0-9+]", "");
+              String currentText = currentRecipientInput.getText().toString().trim();
+              if (currentText.isEmpty()) {
+                currentRecipientInput.setText(number);
+              } else {
+                currentRecipientInput.setText(currentText + "," + number);
+              }
+              currentRecipientInput.setSelection(currentRecipientInput.getText().length());
+            }
+          }
+          cursor.close();
+        }
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }
+  }
+
   private void showEditDialog(final int position) {
     final boolean isAdd = (position < 0);
 
@@ -164,7 +199,10 @@ public class RecipientListActivity extends Activity {
     dialog.getWindow().getDecorView().setPadding(64, 0, 64, 0);
 
     final EditText inputRecipient = (EditText) dialog.findViewById(R.id.input_recipient);
+    final ImageButton btnPickContact = (ImageButton) dialog.findViewById(R.id.btn_pick_contact);
     final EditText inputSender    = (EditText) dialog.findViewById(R.id.input_sender);
+
+    currentRecipientInput = inputRecipient;
     final EditText inputBody      = (EditText) dialog.findViewById(R.id.input_body);
     final Switch inputRegex       = (Switch) dialog.findViewById(R.id.input_regex);
 
@@ -174,11 +212,20 @@ public class RecipientListActivity extends Activity {
     inputRecipient.setText(listItem.recipient);
 
     if (com.github.warren_bank.sms_automatic_forwarding.utils.PreferencesMgr.is_contact_name_enabled(RecipientListActivity.this)) {
-        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_oneui_contact, 0, 0, 0);
-        inputRecipient.setCompoundDrawablePadding(32);
+        btnPickContact.setVisibility(View.VISIBLE);
+        btnPickContact.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
+                    startActivityForResult(intent, REQUEST_PICK_CONTACT);
+                } catch (Exception e) {
+                    Toast.makeText(RecipientListActivity.this, "Cannot open contacts", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     } else {
-        inputRecipient.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
-        inputRecipient.setCompoundDrawablePadding(0);
+        btnPickContact.setVisibility(View.GONE);
     }
 
     inputSender.setText((listItem.sender == null || listItem.sender.isEmpty()) ? "*" : listItem.sender);
