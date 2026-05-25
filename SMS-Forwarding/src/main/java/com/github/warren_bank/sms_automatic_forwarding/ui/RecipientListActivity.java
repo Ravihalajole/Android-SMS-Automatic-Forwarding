@@ -186,6 +186,7 @@ public class RecipientListActivity extends Activity {
         if (!isAdd) {
           listItems.remove(position);
           listAdapter.notifyDataSetChanged();
+          Preferences.setRecipientListItems(RecipientListActivity.this, listItems);
         }
         dialog.dismiss();
       }
