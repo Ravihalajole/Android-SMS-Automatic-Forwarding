@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
-  android:layout_height="match_parent"
+  android:layout_height="wrap_content"
+  android:background="@color/oneui_card_background"
   android:fillViewport="true">
 
   <LinearLayout
     android:orientation="vertical"
-    android:layout_gravity="left"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginLeft="20dp"
-    android:layout_marginRight="20dp"
-    android:padding="20dp">
+    android:padding="24dp">
 
     <TextView
       android:layout_width="match_parent"
@@ -26,10 +23,20 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
-      android:scrollHorizontally="false" />
+      android:scrollHorizontally="false"
+      android:textSize="16sp"
+      android:background="@null"
+      android:paddingTop="8dp"
+      android:paddingBottom="12dp"
+      android:textColor="@color/oneui_text_primary" />
+
+    <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/oneui_divider"
+      android:layout_marginBottom="20dp" />
 
     <TextView
-      android:layout_marginTop="10dp"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/label_sender"
@@ -40,30 +47,43 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:inputType="textMultiLine"
-      android:scrollHorizontally="false" />
+      android:scrollHorizontally="false"
+      android:textSize="16sp"
+      android:background="@null"
+      android:paddingTop="8dp"
+      android:paddingBottom="12dp"
+      android:textColor="@color/oneui_text_primary" />
+
+    <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/oneui_divider"
+      android:layout_marginBottom="24dp" />
 
     <LinearLayout
-      android:layout_marginTop="10dp"
       android:orientation="horizontal"
-      android:layout_gravity="center"
-      android:gravity="center"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content">
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      style="?android:attr/buttonBarStyle">
 
       <Button
         android:id="@+id/button_delete"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:text="@string/label_button_delete" />
+        android:layout_weight="1"
+        android:text="@string/label_button_delete"
+        style="?android:attr/buttonBarButtonStyle"
+        android:textColor="@color/oneui_danger" />
 
       <Button
-        android:layout_marginLeft="20dp"
         android:id="@+id/button_save"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:text="@string/label_button_save" />
+        android:layout_weight="1"
+        android:text="@string/label_button_save"
+        style="?android:attr/buttonBarButtonStyle"
+        android:textColor="@color/oneui_primary"
+        android:textStyle="bold" />
 
     </LinearLayout>
 
