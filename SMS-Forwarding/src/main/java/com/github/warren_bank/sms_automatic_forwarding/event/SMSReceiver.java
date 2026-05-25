@@ -88,13 +88,8 @@ public class SMSReceiver extends BroadcastReceiver {
   private final static SmsMessage[] get_SmsMessages(Bundle extras) {
     final Object[] pdus = (Object[])extras.get("pdus");
     if (pdus == null) {
-      return new SmsMessage;
+      return new SmsMessage[0];
     }
-    SmsMessage[] msgs = new SmsMessage[pdus.length];
-    for (int i = 0; i < pdus.length; i++) {
-        msgs[i] = SmsMessage.createFromPdu((byte[]) pdus[i]);
-    }
-    return msgs;
     final String format = extras.getString("format", "3gpp");
     final SmsMessage[] messages = new SmsMessage[pdus.length];
 

@@ -175,14 +175,14 @@ public class RecipientListActivity extends Activity {
     final android.widget.LinearLayout layoutSchedule = (android.widget.LinearLayout) dialog.findViewById(R.id.layout_schedule_details);
     final Button btnStart = (Button) dialog.findViewById(R.id.btn_start_time);
     final Button btnEnd = (Button) dialog.findViewById(R.id.btn_end_time);
-    final android.widget.CheckBox[] chkDays = new android.widget.CheckBox;
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sun);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_mon);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_tue);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_wed);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_thu);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_fri);
-    chkDays = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sat);
+    final android.widget.CheckBox[] chkDays = new android.widget.CheckBox[7];
+    chkDays[0] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sun);
+    chkDays[1] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_mon);
+    chkDays[2] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_tue);
+    chkDays[3] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_wed);
+    chkDays[4] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_thu);
+    chkDays[5] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_fri);
+    chkDays[6] = (android.widget.CheckBox) dialog.findViewById(R.id.chk_sat);
 
     final Button buttonDelete = (Button) dialog.findViewById(R.id.button_delete);
     final Button buttonSave   = (Button) dialog.findViewById(R.id.button_save);
@@ -202,8 +202,8 @@ public class RecipientListActivity extends Activity {
     });
 
     final int[] times = {listItem.startHour, listItem.startMinute, listItem.endHour, listItem.endMinute};
-    btnStart.setText(String.format("Start: %02d:%02d", times, times));
-    btnEnd.setText(String.format("End: %02d:%02d", times, times));
+    btnStart.setText(String.format("Start: %02d:%02d", times[0], times[1]));
+    btnEnd.setText(String.format("End: %02d:%02d", times[2], times[3]));
 
     btnStart.setOnClickListener(new View.OnClickListener() {
         @Override
@@ -211,10 +211,10 @@ public class RecipientListActivity extends Activity {
             new android.app.TimePickerDialog(RecipientListActivity.this, new android.app.TimePickerDialog.OnTimeSetListener() {
                 @Override
                 public void onTimeSet(android.widget.TimePicker view, int h, int m) {
-                    times = h; times = m;
+                    times[0] = h; times[1] = m;
                     btnStart.setText(String.format("Start: %02d:%02d", h, m));
                 }
-            }, times, times, true).show();
+            }, times[0], times[1], true).show();
         }
     });
 
@@ -224,10 +224,10 @@ public class RecipientListActivity extends Activity {
             new android.app.TimePickerDialog(RecipientListActivity.this, new android.app.TimePickerDialog.OnTimeSetListener() {
                 @Override
                 public void onTimeSet(android.widget.TimePicker view, int h, int m) {
-                    times = h; times = m;
+                    times[2] = h; times[3] = m;
                     btnEnd.setText(String.format("End: %02d:%02d", h, m));
                 }
-            }, times, times, true).show();
+            }, times[2], times[3], true).show();
         }
     });
 
@@ -274,9 +274,9 @@ public class RecipientListActivity extends Activity {
         listItem.isRegex = new_regex;
 
         listItem.enableSchedule = inputSchedule.isChecked();
-        listItem.startHour = times; listItem.startMinute = times;
-        listItem.endHour = times; listItem.endMinute = times;
-        if (listItem.activeDays == null || listItem.activeDays.length != 7) listItem.activeDays = new boolean;
+        listItem.startHour = times[0]; listItem.startMinute = times[1];
+        listItem.endHour = times[2]; listItem.endMinute = times[3];
+        if (listItem.activeDays == null || listItem.activeDays.length != 7) listItem.activeDays = new boolean[7];
         for(int i=0; i<7; i++) listItem.activeDays[i] = chkDays[i].isChecked();
 
         if (isAdd) {
