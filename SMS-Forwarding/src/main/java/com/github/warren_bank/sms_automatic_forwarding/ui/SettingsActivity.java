@@ -3,16 +3,16 @@ package com.github.warren_bank.sms_automatic_forwarding.ui;
 import com.github.warren_bank.sms_automatic_forwarding.R;
 
 import android.content.Context;
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.preference.PreferenceActivity;
 import android.preference.PreferenceFragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ListView;
 
-public final class SettingsActivity extends PreferenceActivity {
+public final class SettingsActivity extends Activity {
   public static Intent getStartIntent(Context context) {
     return new Intent(context, SettingsActivity.class);
   }
