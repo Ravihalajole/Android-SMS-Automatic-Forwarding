@@ -1,15 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" height="128" alt="App Icon" />
+  <img src="screenshots/appicon.png" width="128" height="128" alt="App Icon" />
 </p>
 
 <h1 align="center">SMS Automatic Forwarding</h1>
-
-<p align="center">
-  <img src="assets/screenshot1.png" width="24%" />
-  <img src="assets/screenshot2.png" width="24%" />
-  <img src="assets/screenshot3.png" width="24%" />
-  <img src="assets/screenshot4.png" width="24%" />
-</p>
 
 An Android application that automatically forwards incoming SMS messages to configured recipients based on customizable rules. 
 
@@ -23,6 +16,14 @@ This project is a modernized fork of the original [Android-SMS-Automatic-Forward
 * **Rate Limiting:** Built-in safeguards to prevent infinite forwarding loops.
 * **Contact Integration:** Optional integration to pick contacts directly from your address book and resolve sender names.
 * **Modern Interface:** Clean, thumb-friendly design prioritizing ease of use.
+
+<p align="center">
+  <img src="screenshots/screenshot_1.png" width="24%" />
+  <img src="screenshots/screenshot_2.png" width="24%" />
+  <img src="screenshots/screenshot_3.png" width="24%" />
+  <img src="screenshots/screenshot_4.png" width="24%" />
+</p>
+
 
 ## 🤝 Credits and Acknowledgments
 

@@ -15,11 +15,9 @@
 ## Backlog: Rule Engine Enhancements
 - [x] Implement Regex Pattern Matching for sender numbers and message body.
 - [x] Add Body Text Filtering (whitelist/blacklist keywords).
-- [x] Introduce Scheduled Forwarding constraints (Time-of-Day, Day-of-Week).
 - [x] Enable Rule Prioritization via manual reordering controls (Move Up/Down).
 
 ## Backlog: Settings & Customization
 - [x] Add Dual-SIM Routing toggle.
 - [x] Implement Rate Limiting & Loop Protection.
 - [x] Create Prefix/Suffix Customization with raw text input and variables.
-- [ ] Build Local Execution Logs with auto-prune setting.

@@ -1,7 +1,7 @@
 project.ext {
   applicationId      = 'com.github.warren_bank.sms_automatic_forwarding'
-  releaseVersionCode = Integer.parseInt("002030411", 10)  //Integer.MAX_VALUE == 2147483647
-  releaseVersion     = '002.03.04-11API'
+  releaseVersionCode = 3 //Integer.MAX_VALUE == 2147483647
+  releaseVersion     = '0.3'
   javaVersion        = JavaVersion.VERSION_1_8
   minSdkVersion      = 11
   targetSdkVersion   = 35
