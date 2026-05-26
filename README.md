@@ -16,7 +16,7 @@ This project is a modernized fork of the original [Android-SMS-Automatic-Forward
 * **Rate Limiting:** Built-in safeguards to prevent infinite forwarding loops.
 * **Contact Integration:** Optional integration to pick contacts directly from your address book and resolve sender names.
 * **Modern Interface:** Clean, thumb-friendly design prioritizing ease of use.
-
+##
 <p align="center">
   <img src="screenshots/screenshot_1.jpg" width="24%" />
   <img src="screenshots/screenshot_2.jpg" width="24%" />
