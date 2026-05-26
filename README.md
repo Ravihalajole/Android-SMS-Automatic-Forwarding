@@ -18,10 +18,10 @@ This project is a modernized fork of the original [Android-SMS-Automatic-Forward
 * **Modern Interface:** Clean, thumb-friendly design prioritizing ease of use.
 
 <p align="center">
-  <img src="screenshots/screenshot_1.png" width="24%" />
-  <img src="screenshots/screenshot_2.png" width="24%" />
-  <img src="screenshots/screenshot_3.png" width="24%" />
-  <img src="screenshots/screenshot_4.png" width="24%" />
+  <img src="screenshots/screenshot_1.jpg" width="24%" />
+  <img src="screenshots/screenshot_2.jpg" width="24%" />
+  <img src="screenshots/screenshot_3.jpg" width="24%" />
+  <img src="screenshots/screenshot_4.jpg" width="24%" />
 </p>
 
 
