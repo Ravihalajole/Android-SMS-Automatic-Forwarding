@@ -1,4 +1,15 @@
-# SMS Automatic Forwarding
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="App Icon" />
+</p>
+
+<h1 align="center">SMS Automatic Forwarding</h1>
+
+<p align="center">
+  <img src="assets/screenshot1.png" width="24%" />
+  <img src="assets/screenshot2.png" width="24%" />
+  <img src="assets/screenshot3.png" width="24%" />
+  <img src="assets/screenshot4.png" width="24%" />
+</p>
 
 An Android application that automatically forwards incoming SMS messages to configured recipients based on customizable rules. 
 
